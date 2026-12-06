@@ -11,6 +11,14 @@ marca/produto novo, em vez de montar o design system do zero toda vez.
 3. Troque a logo/favicon em `app/` e `public/`.
 4. Rode `npm run dev` e confira `/design-system` — o catálogo de componentes não precisa mudar.
 
+## Com o Claude Code
+
+Este repositório traz a skill `design-system-nova-marca` em [.claude/skills/](.claude/skills/), junto com as
+skills de qualidade de design que ela usa. Abra o projeto no Claude Code e peça, por exemplo,
+"aplica a marca X neste starter": ele pergunta cores, fontes, radius e logo, edita os tokens e
+confere o resultado no catálogo. Para usar as skills em qualquer pasta, veja
+[.claude/skills/README.md](.claude/skills/README.md).
+
 ## Comandos
 
 - `npm run dev` — servidor de desenvolvimento
