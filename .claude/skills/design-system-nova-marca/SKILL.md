@@ -5,9 +5,22 @@ description: Cria o design system de uma marca ou produto novo a partir do templ
 
 # Design system de marca nova (a partir do starter)
 
-O starter é uma base neutra: componentes do shadcn/ui em `components/ui/` que só consomem
-variáveis CSS. Uma marca nova muda **tokens**, não componentes. O resultado final é o catálogo
-`/design-system` rodando com a cara da marca.
+O starter é uma base neutra: **todos** os componentes do shadcn/ui (mais de 60) em
+`components/ui/`, que só consomem variáveis CSS. Uma marca nova muda **tokens**, não
+componentes. O resultado final é o catálogo `/design-system` rodando com a cara da marca.
+
+Como o catálogo está organizado:
+
+- `app/design-system/page.tsx`: índice com os tokens (cores, tipografia, arredondamento) e a
+  lista de componentes por categoria.
+- `app/design-system/[slug]/page.tsx`: uma página por componente, com o exemplo oficial do
+  shadcn mostrando todas as variações.
+- `app/design-system/registry.ts`: a lista de componentes (nome, descrição, categoria e qual
+  exemplo carregar).
+- `components/examples/`: os exemplos. São os oficiais (`@shadcn/<nome>-example`), exceto
+  Message Scroller (reescrito) e Message/Trace (adaptados), que no original dependem do AI SDK.
+- `components/providers.tsx`: tema claro/escuro (`next-themes`), Tooltip e avisos (Toast e
+  Sonner). O botão de sol/lua no catálogo alterna o modo.
 
 Repositório do template: `https://github.com/cris-zannini/design-system-starter`
 
@@ -16,7 +29,8 @@ Repositório do template: `https://github.com/cris-zannini/design-system-starter
 - **Só estes arquivos mudam por marca:** `app/globals.css` (tokens), `app/layout.tsx` (fontes,
   título, idioma), logo/favicon em `app/` e `public/`, e o texto de `app/page.tsx`.
 - **Nunca edite `components/ui/*` para estilizar a marca.** Se o visual não sai só com tokens,
-  o token está errado ou falta um token.
+  o token está errado ou falta um token. (Única alteração feita pelo starter: idioma padrão do
+  `calendar.tsx`, para corrigir um erro de hidratação. Ver passo 5.)
 - Primitivo novo entra só com `npx shadcn@latest add <nome>`, nunca copiado à mão.
 - Composição própria (ex.: card de produto) pode existir, montada com os primitivos.
 - Não invente identidade: se a pessoa não deu cor, fonte ou logo, pergunte. Não preencha com
@@ -130,18 +144,28 @@ Atualize também `metadata` (`title`, `description`) e `lang` no `<html>`.
 ## Passo 5: home e catálogo
 
 - `app/page.tsx`: troque o texto para o nome da marca e mantenha o link para `/design-system`.
-- `app/design-system/page.tsx`: troque o subtítulo ("na paleta neutra deste starter") pelo
-  nome da marca. Pode adicionar uma seção **Tokens** mostrando as cores (amostras com
-  `bg-primary`, `bg-secondary`, `bg-muted`, `bg-accent`, `bg-destructive`), a escala de radius e
-  as fontes. Não mexa nas seções de componentes além disso.
-- Componente que a marca precisa e não existe (ex.: Dialog, Tabs): `npx shadcn@latest add`
-  e acrescente uma seção no catálogo.
+- `app/design-system/page.tsx`: troque o título "Design System" pelo nome da marca e coloque a
+  logo. As seções de tokens já leem as variáveis e se atualizam sozinhas.
+- Não edite os exemplos em `components/examples/` para "caber" a marca: eles são a prova de que
+  os tokens funcionam em todos os componentes.
+- **Idioma de datas:** o `Calendar` usa inglês por padrão. Se a marca é brasileira, passe
+  `locale={ptBR}` (de `react-day-picker/locale`) nos calendários do produto, não no catálogo.
+- Componente que o shadcn lançou depois e ainda não está aqui:
+  ```bash
+  npx shadcn@latest add <nome> @shadcn/<nome>-example
+  mv components/<nome>-example.tsx components/examples/
+  sed -i '' 's#"@/components/example"#"@/components/examples/example"#' components/examples/<nome>-example.tsx
+  ```
+  e acrescente uma linha em `app/design-system/registry.ts`. Se o `add` recriar
+  `components/example.tsx`, apague-o (a cópia certa está em `components/examples/`).
 
 ## Passo 6: verificar
 
-1. `npm run build` sem erro e `npm run lint` limpo.
-2. `npm run dev` e abra `/design-system` **no claro e no escuro** (adicione a classe `dark` no
-   `<html>` pelo DevTools, ou um botão de alternância se a pessoa quiser).
+1. `npm run build` sem erro e `npm run lint` sem erros (os avisos que já vêm nos exemplos
+   oficiais podem ficar).
+2. `npm run dev` e abra `/design-system` **no claro e no escuro** (botão de sol/lua no canto).
+   Passe pelos tokens e por pelo menos um componente de cada categoria; os que mais revelam
+   problema de cor são Button, Badge, Alert, Tabs, Chart, Sidebar e Calendar.
 3. Confira em largura de celular (≈ 375px) e desktop.
 4. Rode o portão de qualidade da skill `no-ai-design-slop` sobre o catálogo: a marca está
    específica, ou virou um tema genérico? Algum token foi escolhido "por reflexo"?

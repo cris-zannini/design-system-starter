@@ -3,6 +3,9 @@
 Base neutra em [shadcn/ui](https://ui.shadcn.com) (Next.js + Tailwind CSS v4) para clonar a cada
 marca/produto novo, em vez de montar o design system do zero toda vez.
 
+Traz **todos os componentes do shadcn/ui** (66 páginas no catálogo, incluindo os de chat e IA),
+cada um com o exemplo oficial mostrando suas variações, e alternância de modo claro/escuro.
+
 ## Como usar numa marca nova
 
 1. No GitHub, clique em **Use this template** neste repo (ou `gh repo create --template`).
@@ -23,11 +26,22 @@ confere o resultado no catálogo. Para usar as skills em qualquer pasta, veja
 
 - `npm run dev` — servidor de desenvolvimento
 - `npm run build` — build de produção
-- `npx shadcn@latest add <componente>` — traz um primitivo novo do shadcn
+- `npm run lint` — checagem de código
+- `npx shadcn@latest add <componente>` — traz um primitivo novo do shadcn (passo a passo para
+  incluí-lo no catálogo na skill, em `.claude/skills/design-system-nova-marca/SKILL.md`)
 
 ## Regra da biblioteca
 
 Todo primitivo em `components/ui/` vem do shadcn via `npx shadcn add` — nunca copiado à mão.
 Composição própria (ex.: um card de produto) é permitida, desde que montada a partir desses
-primitivos, nunca duplicando o que o shadcn já oferece. Ver `app/design-system/page.tsx` para o
-catálogo vivo.
+primitivos, nunca duplicando o que o shadcn já oferece.
+
+## Catálogo
+
+- `/design-system` — tokens (cores, tipografia, arredondamento) e lista de componentes.
+- `/design-system/<componente>` — exemplo de cada componente (ex.: `/design-system/button`).
+- A lista fica em `app/design-system/registry.ts`; os exemplos, em `components/examples/`.
+
+Os exemplos são os oficiais do shadcn. Message Scroller, Message e Trace foram adaptados para não
+depender do AI SDK da Vercel, e `components/ui/calendar.tsx` ganhou um idioma padrão (inglês)
+para não dar erro de hidratação.
