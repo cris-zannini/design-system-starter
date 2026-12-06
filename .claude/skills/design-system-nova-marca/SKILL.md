@@ -113,8 +113,9 @@ destrutivo e sidebar) no claro e no escuro, e sai com erro se algum falhar:
 python3 .claude/skills/design-system-nova-marca/scripts/cores.py --check app/globals.css
 ```
 
-Ajuste L, não o matiz, até tudo passar. Atenção: o template neutro já falha em
-`--muted-foreground` sobre `--muted` (4.34:1, valor padrão do shadcn); corrija esse par também.
+Ajuste L, não o matiz, até tudo passar. O par mais frágil é `--muted-foreground` sobre
+`--muted`: o valor padrão do shadcn (L 0.556) fica em 4.34:1, por isso o template usa 0.54.
+Ao tingir os neutros da marca, confira esse par de novo.
 
 ### Sombras (opcional)
 
