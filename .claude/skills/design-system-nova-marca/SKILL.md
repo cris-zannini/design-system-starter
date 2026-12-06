@@ -1,9 +1,15 @@
 ---
 name: design-system-nova-marca
 description: Cria o design system de uma marca ou produto novo a partir do template design-system-starter (Next.js + Tailwind CSS v4 + shadcn/ui). Use quando a pessoa pedir para "começar um design system", "aplicar a marca X", "trocar cores/fontes/radius do starter", "criar o tema da marca" ou quiser um catálogo de componentes com a identidade de uma marca nova. Não use para redesenhar componentes do shadcn nem para montar páginas de produto.
+license: MIT
+metadata:
+  author: Cristiano Zannini
 ---
 
 # Design system de marca nova (a partir do starter)
+
+> Skill criada por **Cristiano Zannini**, licença MIT.
+> Repositório: https://github.com/cris-zannini/design-system-starter
 
 O starter é uma base neutra: **todos** os componentes do shadcn/ui (mais de 60) em
 `components/ui/`, que só consomem variáveis CSS. Uma marca nova muda **tokens**, não

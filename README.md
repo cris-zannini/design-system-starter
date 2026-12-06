@@ -22,6 +22,10 @@ skills de qualidade de design que ela usa. Abra o projeto no Claude Code e peça
 confere o resultado no catálogo. Para usar as skills em qualquer pasta, veja
 [.claude/skills/README.md](.claude/skills/README.md).
 
+A skill `design-system-nova-marca` e este starter são de autoria de **Cristiano Zannini**
+(licença MIT). As skills de qualidade de design incluídas são de terceiros; os créditos estão em
+[.claude/skills/README.md](.claude/skills/README.md).
+
 ## Comandos
 
 - `npm run dev` — servidor de desenvolvimento

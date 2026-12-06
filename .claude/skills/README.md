@@ -5,7 +5,7 @@ no Claude Code já tem todas disponíveis, sem instalar nada.
 
 | Skill | Para que serve | Origem |
 |---|---|---|
-| `design-system-nova-marca` | Aplica uma marca nova ao starter: tokens de cor, fontes, radius, logo, e verifica o resultado. É a skill principal. | Este repositório |
+| `design-system-nova-marca` | Aplica uma marca nova ao starter: tokens de cor, fontes, radius, logo, e verifica o resultado. É a skill principal. | Cristiano Zannini (MIT) |
 | `no-ai-design-slop` | Portão de qualidade usado no passo de verificação: evita escolhas genéricas e defeitos de UI. | [MengTo/Skills](https://github.com/MengTo/Skills) (MIT) |
 | `audit-ai-design-slop` | Revisão formal só com relatório, quando pedida. Lê o `ARTICLE.md` de `no-ai-design-slop`, por isso as duas ficam lado a lado. | [MengTo/Skills](https://github.com/MengTo/Skills) (MIT) |
 | `beautiful-shadows` | Valores de sombra usados como tokens opcionais de elevação. | [MengTo/Skills](https://github.com/MengTo/Skills) (MIT) |

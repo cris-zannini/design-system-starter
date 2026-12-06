@@ -5,6 +5,8 @@ Uso (só Python 3, sem dependências):
   python3 cores.py --check app/globals.css   confere os pares de contraste em :root e .dark
 
 Sai com código 1 se algum par ficar abaixo de 4.5:1.
+
+Parte da skill design-system-nova-marca, de Cristiano Zannini (licença MIT).
 """
 import math, re, sys
 
