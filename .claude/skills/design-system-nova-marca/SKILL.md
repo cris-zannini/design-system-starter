@@ -75,16 +75,28 @@ entendeu antes de aplicar.
 
 Trabalhe nos blocos `:root` (claro) e `.dark` (escuro). Mantenha o formato `oklch(L C H)`.
 
-1. **Converta a cor da marca para OKLCH.** Use um conversor confiável (ex.: oklch.com) ou
-   calcule; anote o hex original num comentário ao lado.
+1. **Converta a cor da marca para OKLCH** com o script desta skill e anote o hex original num
+   comentário ao lado:
+   ```bash
+   python3 .claude/skills/design-system-nova-marca/scripts/cores.py "#8C3B1E"
+   # oklch(0.457 0.118 39.4)
+   ```
+   (Se a skill estiver instalada em `~/.claude/skills/`, use esse caminho.)
 2. **Primário:** `--primary` recebe a cor da marca. `--primary-foreground` é branco quase puro
    (`oklch(0.985 0 0)`) se o primário for escuro (L < ~0.65), ou quase preto se for claro.
 3. **Ring e sidebar:** `--ring` e `--sidebar-primary` acompanham o primário (o ring pode ter
    L um pouco maior). `--sidebar-primary-foreground` = `--primary-foreground`.
-4. **Neutros:** por padrão ficam cinza (`C = 0`). Para dar temperatura, use o mesmo matiz (H) do
-   primário com croma bem baixo (C entre 0.005 e 0.015) em `--background`, `--muted`,
-   `--secondary`, `--accent`, `--border`, `--input`. Não passe disso: fundo colorido demais
-   cansa e derruba contraste.
+4. **Neutros:** por padrão ficam cinza (`C = 0`). Para dar temperatura, use croma bem baixo
+   (C entre 0.005 e 0.015) em `--background`, `--muted`, `--secondary`, `--accent`, `--border`,
+   `--input` e nos `-foreground`. Não passe disso: fundo colorido demais cansa e derruba
+   contraste. Qual matiz (H) usar:
+   - primário **vermelho, terracota, laranja ou rosa** (H de 0 a ~50, ou acima de ~340): não use
+     o matiz do primário, porque em tons claros ele vira rosa. Use H ≈ 60–80 (creme) para neutros
+     quentes, ou cinza puro;
+   - primário **azul, verde, roxo**: o mesmo H do primário funciona (neutros frios ou
+     levemente esverdeados);
+   - em qualquer caso, olhe as amostras no catálogo: se o fundo parece "tingido", reduza C ou
+     mude H.
 5. **Destrutivo:** mantenha vermelho. Só ajuste se brigar com o primário (ex.: marca vermelha;
    aí puxe o destrutivo para um vermelho mais escuro e diferente).
 6. **Gráficos (`--chart-1..5`):** comece pelo primário e varie o matiz em passos largos com L
@@ -93,9 +105,16 @@ Trabalhe nos blocos `:root` (claro) e `.dark` (escuro). Mantenha o formato `oklc
    primário com L maior que no claro (≈ 0.70–0.80) para ter contraste sobre fundo escuro.
 8. **Radius:** `--radius` com o valor do briefing. O resto da escala é derivado.
 
-**Contraste mínimo (WCAG AA):** 4.5:1 para texto normal em `--primary`/`--primary-foreground`,
-`--foreground`/`--background` e `--muted-foreground`/`--background`, nos dois modos. Confira
-com uma ferramenta e ajuste L, não o matiz, até passar.
+**Contraste mínimo (WCAG AA): 4.5:1.** O script confere os 10 pares de texto sobre fundo
+(primário, texto, texto secundário sobre fundo e sobre `--muted`, cards, secundário, accent,
+destrutivo e sidebar) no claro e no escuro, e sai com erro se algum falhar:
+
+```bash
+python3 .claude/skills/design-system-nova-marca/scripts/cores.py --check app/globals.css
+```
+
+Ajuste L, não o matiz, até tudo passar. Atenção: o template neutro já falha em
+`--muted-foreground` sobre `--muted` (4.34:1, valor padrão do shadcn); corrija esse par também.
 
 ### Sombras (opcional)
 
@@ -144,8 +163,9 @@ Atualize também `metadata` (`title`, `description`) e `lang` no `<html>`.
 ## Passo 5: home e catálogo
 
 - `app/page.tsx`: troque o texto para o nome da marca e mantenha o link para `/design-system`.
-- `app/design-system/page.tsx`: troque o título "Design System" pelo nome da marca e coloque a
-  logo. As seções de tokens já leem as variáveis e se atualizam sozinhas.
+- `app/design-system/page.tsx`: troque o título "Design System" pelo nome da marca, coloque a
+  logo (`next/image`, `src="/logo.svg"`) e reescreva o subtítulo, que fala "deste starter". As
+  seções de tokens já leem as variáveis e se atualizam sozinhas.
 - Não edite os exemplos em `components/examples/` para "caber" a marca: eles são a prova de que
   os tokens funcionam em todos os componentes.
 - **Idioma de datas:** o `Calendar` usa inglês por padrão. Se a marca é brasileira, passe
@@ -162,14 +182,19 @@ Atualize também `metadata` (`title`, `description`) e `lang` no `<html>`.
 ## Passo 6: verificar
 
 1. `npm run build` sem erro e `npm run lint` sem erros (os avisos que já vêm nos exemplos
-   oficiais podem ficar).
-2. `npm run dev` e abra `/design-system` **no claro e no escuro** (botão de sol/lua no canto).
+   oficiais podem ficar). Numa cópia recém-clonada, `npx tsc` antes do primeiro build acusa
+   `PageProps`/`LayoutProps` inexistentes: é normal, o Next gera esses tipos no build.
+2. `cores.py --check` sem nenhuma FALHA.
+3. `npm run dev` e abra `/design-system` **no claro e no escuro** (botão de sol/lua no canto).
    Passe pelos tokens e por pelo menos um componente de cada categoria; os que mais revelam
    problema de cor são Button, Badge, Alert, Tabs, Chart, Sidebar e Calendar.
-3. Confira em largura de celular (≈ 375px) e desktop.
-4. Rode o portão de qualidade da skill `no-ai-design-slop` sobre o catálogo: a marca está
+4. Confira em largura de celular (≈ 375px) e desktop.
+5. Rode o portão de qualidade da skill `no-ai-design-slop` sobre o catálogo: a marca está
    específica, ou virou um tema genérico? Algum token foi escolhido "por reflexo"?
-5. Se a pessoa pedir revisão formal, use `audit-ai-design-slop` (só relatório, sem editar).
+6. Se a pessoa pedir revisão formal, use `audit-ai-design-slop` (só relatório, sem editar).
+
+Aviso no console que **não** é problema da marca: no Calendar, um erro de hidratação citando
+`fdprocessedid` vem de extensão do navegador (gerenciador de senhas); em janela anônima some.
 
 ## Entrega
 
